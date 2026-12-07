@@ -78,6 +78,14 @@ $this->updateEchart('sales', $newOption);           // merge into the chart
 $this->updateEchart('sales', $newOption, replace: true);
 ```
 
+Theme, loading state and click events:
+
+```php
+EChart::make('sales')->theme('dark')->loading()->on('click', 'openDay')->option($option);
+```
+
+An example option for every chart type is in the [examples](https://manojkirana.github.io/filament-apache-echarts/examples.html).
+
 In the browser, `window.FilamentApacheEcharts.get('sales')` returns the ECharts instance. More in the
 [documentation](https://manojkirana.github.io/filament-apache-echarts/).
 

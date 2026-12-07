@@ -4,6 +4,7 @@ namespace ManojKiran\FilamentApacheEcharts;
 
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Str;
+use InvalidArgumentException;
 
 /**
  * Fluent description of a single ECharts chart.
@@ -20,6 +21,13 @@ class EChart implements Htmlable
     protected string $height = '20rem';
 
     protected string $renderer = 'canvas';
+
+    protected ?string $theme = null;
+
+    protected bool $loading = false;
+
+    /** @var array<string, string> */
+    protected array $events = [];
 
     final public function __construct(protected string $id) {}
 
@@ -52,13 +60,54 @@ class EChart implements Htmlable
         return $this;
     }
 
+    /**
+     * Force the light or dark ECharts theme. Without it the chart follows Filament's dark mode.
+     */
+    public function theme(?string $theme): static
+    {
+        if ($theme !== null && ! in_array($theme, ['light', 'dark'], true)) {
+            throw new InvalidArgumentException("The chart theme must be 'light', 'dark' or null, [{$theme}] given.");
+        }
+
+        $this->theme = $theme;
+
+        return $this;
+    }
+
+    /**
+     * Show a loading spinner until the chart receives new data (see UpdatesEcharts).
+     */
+    public function loading(bool $condition = true): static
+    {
+        $this->loading = $condition;
+
+        return $this;
+    }
+
+    /**
+     * Call a public method of the surrounding Livewire component when an ECharts event happens.
+     *
+     * The method receives one array: componentType, seriesType, seriesIndex, seriesName, dataIndex, name, value.
+     * It runs on a request from the browser, so it must check what the user is allowed to do.
+     */
+    public function on(string $event, string $method): static
+    {
+        if ($event === '' || $method === '') {
+            throw new InvalidArgumentException('An ECharts event and the Livewire method to call are both required.');
+        }
+
+        $this->events[$event] = $method;
+
+        return $this;
+    }
+
     public function getId(): string
     {
         return $this->id;
     }
 
     /**
-     * @return array{id: string, option: array<string, mixed>, height: string, renderer: string}
+     * @return array{id: string, option: array<string, mixed>, height: string, renderer: string, theme: ?string, loading: bool, events: array<string, string>}
      */
     public function toArray(): array
     {
@@ -67,6 +116,9 @@ class EChart implements Htmlable
             'option' => $this->option,
             'height' => $this->height,
             'renderer' => $this->renderer,
+            'theme' => $this->theme,
+            'loading' => $this->loading,
+            'events' => $this->events,
         ];
     }
 

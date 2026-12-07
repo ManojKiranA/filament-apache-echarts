@@ -16,4 +16,12 @@ trait UpdatesEcharts
     {
         $this->dispatch('filament-echarts-update', id: $id, option: $option, replace: $replace);
     }
+
+    /**
+     * Show or hide the loading spinner of a chart. New data pushed with updateEchart() hides it.
+     */
+    public function setEchartLoading(string $id, bool $loading = true): void
+    {
+        $this->dispatch('filament-echarts-loading', id: $id, loading: $loading);
+    }
 }

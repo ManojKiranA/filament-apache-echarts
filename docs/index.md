@@ -17,9 +17,10 @@ Requires PHP 8.2+ and Filament `^4.0 || ^5.0`.
 
 1. [Installation]({{ '/installation.html' | relative_url }})
 2. [Usage]({{ '/usage.html' | relative_url }}): charts, widgets, live updates, the JavaScript hook
-3. [Supported charts]({{ '/charts.html' | relative_url }}) and how to add more
-4. [Development]({{ '/development.html' | relative_url }}): build, test, contribute
-5. [Licensing and attribution]({{ '/licensing.html' | relative_url }})
+3. [Chart examples]({{ '/examples.html' | relative_url }}): an option for every chart type
+4. [Supported charts]({{ '/charts.html' | relative_url }}) and how to add more
+5. [Development]({{ '/development.html' | relative_url }}): build, test, contribute
+6. [Licensing and attribution]({{ '/licensing.html' | relative_url }})
 
 Source and issues: [github.com/ManojKiranA/filament-apache-echarts](https://github.com/ManojKiranA/filament-apache-echarts).
 

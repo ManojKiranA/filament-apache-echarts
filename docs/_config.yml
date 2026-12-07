@@ -8,6 +8,7 @@ show_excerpts: false
 header_pages:
   - installation.md
   - usage.md
+  - examples.md
   - charts.md
   - development.md
   - licensing.md

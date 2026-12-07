@@ -21,6 +21,12 @@ All notable changes to this project are documented here. The format follows
   and ECharts options use: axisPointer, brush, graphic, markArea, matrix, parallel, singleAxis and timeline. Run
   `php artisan filament:assets` after updating. The bundle grows from about 0.9 MB to 1.0 MB (355 KB gzipped).
 
+- `EChart::theme('light'|'dark'|null)` to force a theme, `EChart::loading()` and `setEchartLoading($id, $bool)` for a
+  loading spinner, and `EChart::on($event, $method)` to call a Livewire method from a chart event (for example a
+  click). The Blade component takes the matching `theme`, `loading` and `events` attributes. Run
+  `php artisan filament:assets` after updating.
+- A documentation page with an example option for every bundled chart type.
+
 ### Changed
 - `EChartWidget` is headed by overriding `getHeading()` instead of setting a `$heading` property (Filament methods, not
   properties).
