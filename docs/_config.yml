@@ -9,6 +9,7 @@ header_pages:
   - installation.md
   - usage.md
   - examples.md
+  - maps-and-formatters.md
   - charts.md
   - development.md
   - licensing.md

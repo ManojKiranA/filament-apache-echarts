@@ -28,6 +28,7 @@ EChart::make('sales')->height('24rem')->option([
 | `theme('light'\|'dark'\|null)` | Force a theme. Without it the chart follows Filament's dark mode. |
 | `loading(bool $condition = true)` | Show a loading spinner until the chart receives new data. |
 | `on(string $event, string $method)` | Call a Livewire method when an ECharts event happens. |
+| `map(string $name, string $url)` | Load a GeoJSON map in the browser for `map` series and `geo`. |
 
 One example option for every chart type is on the [examples page]({{ '/examples.html' | relative_url }}).
 
@@ -111,6 +112,7 @@ not cover.
 
 ## Notes
 
-- Options are serialised to JSON, so JavaScript formatter functions are not supported. Use ECharts string templates
-  such as `'{b}: {c}'`.
+- Options are serialised to JSON, so JavaScript functions are not supported. Use ECharts string templates such as
+  `'{b}: {c}'`, or the named `Formatter` class (numbers, currency, dates and more): see
+  [Maps and formatters]({{ '/maps-and-formatters.html' | relative_url }}).
 - Charts switch to the ECharts dark theme with Filament's dark mode, and resize with their container.

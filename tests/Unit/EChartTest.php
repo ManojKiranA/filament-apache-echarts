@@ -13,6 +13,7 @@ it('describes a chart as an array', function () {
         'theme' => null,
         'loading' => false,
         'events' => [],
+        'maps' => [],
     ]);
 });
 
@@ -70,3 +71,14 @@ it('passes theme, loading and events to the rendered component', function () {
         ->toContain("theme: 'dark'", 'loading: true', 'openRecord')
         ->toContain('filament-echarts-loading.window');
 });
+
+it('registers maps to load in the browser', function () {
+    $chart = EChart::make('a')->map('world', 'https://example.com/world.json');
+
+    expect($chart->toArray()['maps'])->toBe(['world' => 'https://example.com/world.json'])
+        ->and($chart->toHtml())->toContain('maps:', 'world.json');
+});
+
+it('refuses a map without a name or URL', function () {
+    EChart::make('a')->map('world', '');
+})->throws(InvalidArgumentException::class);
