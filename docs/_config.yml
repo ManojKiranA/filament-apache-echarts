@@ -5,6 +5,9 @@ url: https://manojkirana.github.io
 baseurl: /filament-apache-echarts
 github_username: ManojKiranA
 show_excerpts: false
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
 header_pages:
   - installation.md
   - usage.md

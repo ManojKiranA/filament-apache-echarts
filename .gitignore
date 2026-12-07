@@ -5,4 +5,7 @@
 /.phpunit.result.cache
 /build
 /graphify-out
+/docs/_site
+/docs/.jekyll-cache
+/docs/.sass-cache
 .env
