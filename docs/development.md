@@ -16,6 +16,13 @@ npm install
 | Build the JavaScript bundle | `npm run build` |
 | Rebuild on change | `npm run dev` |
 
+## Continuous integration
+
+The `Tests` workflow runs on every pull request and on pushes to `main` and `develop`: Pint, the Pest suite on PHP 8.4
+and 8.5, and a check that the committed bundle in `resources/dist` matches a fresh `npm run build`. The test tooling
+(Pest 5, Testbench 11) needs PHP 8.4 or newer and runs against Filament 5; the package itself still supports PHP 8.2+
+and Filament 4.
+
 ## Branches and commits
 
 - `main` is what is released. Work is merged into `develop`; each change has its own `feature/`, `fix/`, `docs/`,
