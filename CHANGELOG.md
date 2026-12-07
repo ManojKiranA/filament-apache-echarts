@@ -17,6 +17,10 @@ All notable changes to this project are documented here. The format follows
   JavaScript requires; the README credits them and states that the package is not affiliated with them.
 - Author, homepage and support links in `composer.json`.
 
+- More chart types: effectScatter, tree, chord, lines, parallel, pictorialBar and themeRiver, and the components they
+  and ECharts options use: axisPointer, brush, graphic, markArea, matrix, parallel, singleAxis and timeline. Run
+  `php artisan filament:assets` after updating. The bundle grows from about 0.9 MB to 1.0 MB (355 KB gzipped).
+
 ### Changed
 - `EChartWidget` is headed by overriding `getHeading()` instead of setting a `$heading` property (Filament methods, not
   properties).
