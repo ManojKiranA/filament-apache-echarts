@@ -297,5 +297,5 @@ Values over time, stacked as a flowing river. Each item is `[date, value, name]`
 
 ## Not available
 
-The `map` and `custom` series types, the `geo` component and ECharts-GL are not bundled; see
-[Supported charts](charts.html#not-included).
+The map series needs a GeoJSON file: see [Maps and formatters](maps-and-formatters.html). The `custom` series type
+and ECharts-GL are not bundled; see [Supported charts](charts.html#not-included).

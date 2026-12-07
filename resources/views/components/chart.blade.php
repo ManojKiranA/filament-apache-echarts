@@ -6,6 +6,7 @@
     'theme' => null,
     'loading' => false,
     'events' => [],
+    'maps' => [],
 ])
 
 @php
@@ -17,7 +18,7 @@
     wire:ignore
     x-load
     x-load-src="{{ FilamentAsset::getAlpineComponentSrc(FilamentApacheEchartsServiceProvider::ASSET, FilamentApacheEchartsServiceProvider::PACKAGE) }}"
-    x-data="echartsChart({ id: @js($id), option: @js($option), renderer: @js($renderer), theme: @js($theme), loading: @js($loading), events: @js($events) })"
+    x-data="echartsChart({ id: @js($id), option: @js($option), renderer: @js($renderer), theme: @js($theme), loading: @js($loading), events: @js($events), maps: @js($maps) })"
     x-on:filament-echarts-update.window="update($event.detail)"
     x-on:filament-echarts-loading.window="setLoading($event.detail)"
     data-echart-id="{{ $id }}"

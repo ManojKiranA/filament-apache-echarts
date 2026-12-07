@@ -26,6 +26,12 @@ All notable changes to this project are documented here. The format follows
   click). The Blade component takes the matching `theme`, `loading` and `events` attributes. Run
   `php artisan filament:assets` after updating.
 - A documentation page with an example option for every bundled chart type.
+- Map support: the `map` series and `geo` component are bundled, and `EChart::map($name, $url)` (or the `maps`
+  attribute of the Blade component) loads a GeoJSON file in the browser. ECharts ships no map data; check the licence
+  of the data you use.
+- `Formatter` (`number`, `percent`, `currency`, `compact`, `bytes`, `date`): named formatters for axis labels, series
+  labels and `tooltip.valueFormatter`, since a JavaScript function cannot be sent in an option. Only these names are
+  recognised; no code is evaluated. Run `php artisan filament:assets` after updating.
 
 ### Changed
 - `EChartWidget` is headed by overriding `getHeading()` instead of setting a `$heading` property (Filament methods, not

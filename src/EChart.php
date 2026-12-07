@@ -29,6 +29,9 @@ class EChart implements Htmlable
     /** @var array<string, string> */
     protected array $events = [];
 
+    /** @var array<string, string> */
+    protected array $maps = [];
+
     final public function __construct(protected string $id) {}
 
     public static function make(?string $id = null): static
@@ -101,13 +104,30 @@ class EChart implements Htmlable
         return $this;
     }
 
+    /**
+     * Load a GeoJSON map in the browser and register it under $name, for `map` series and the `geo` component.
+     *
+     * ECharts ships no map data. The URL must be reachable from the browser (same origin, or CORS enabled), and the
+     * licence of the data is yours to check.
+     */
+    public function map(string $name, string $url): static
+    {
+        if ($name === '' || $url === '') {
+            throw new InvalidArgumentException('A map needs a name and a GeoJSON URL.');
+        }
+
+        $this->maps[$name] = $url;
+
+        return $this;
+    }
+
     public function getId(): string
     {
         return $this->id;
     }
 
     /**
-     * @return array{id: string, option: array<string, mixed>, height: string, renderer: string, theme: ?string, loading: bool, events: array<string, string>}
+     * @return array{id: string, option: array<string, mixed>, height: string, renderer: string, theme: ?string, loading: bool, events: array<string, string>, maps: array<string, string>}
      */
     public function toArray(): array
     {
@@ -119,6 +139,7 @@ class EChart implements Htmlable
             'theme' => $this->theme,
             'loading' => $this->loading,
             'events' => $this->events,
+            'maps' => $this->maps,
         ];
     }
 
