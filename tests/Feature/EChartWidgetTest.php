@@ -20,7 +20,7 @@ it('has no heading unless the method is overridden', function () {
 it('builds its chart from the class name and option', function () {
     $chart = (new SalesChartTestWidget)->getChart();
 
-    expect($chart->getId())->toBe('salescharttestwidget')
+    expect($chart->getId())->toBe('sales-chart-test-widget')
         ->and($chart->toArray()['height'])->toBe('30rem')
         ->and($chart->toArray()['option'])->toBe(['series' => [['type' => 'line', 'data' => [3, 4]]]]);
 });

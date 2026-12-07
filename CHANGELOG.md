@@ -14,3 +14,5 @@ All notable changes to this project are documented here. The format follows
 ### Changed
 - `EChartWidget` is headed by overriding `getHeading()` instead of setting a `$heading` property (Filament methods, not
   properties).
+- The chart id of an `EChartWidget` is the kebab-case class name (`SalesChart` is `sales-chart`), so
+  `updateEchart()` and `window.FilamentApacheEcharts.get()` use that id.
