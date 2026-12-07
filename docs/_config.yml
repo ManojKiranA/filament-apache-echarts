@@ -1,0 +1,13 @@
+title: Filament Apache ECharts
+description: Apache ECharts charts, widgets and live Livewire updates for Filament 4 and 5.
+theme: minima
+url: https://manojkirana.github.io
+baseurl: /filament-apache-echarts
+github_username: ManojKiranA
+show_excerpts: false
+header_pages:
+  - installation.md
+  - usage.md
+  - charts.md
+  - development.md
+  - licensing.md
