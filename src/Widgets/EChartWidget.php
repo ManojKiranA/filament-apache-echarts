@@ -32,7 +32,7 @@ abstract class EChartWidget extends Widget
 
     public function getChartId(): string
     {
-        return Str::slug(class_basename(static::class));
+        return Str::kebab(class_basename(static::class));
     }
 
     public function getChart(): EChart
