@@ -11,7 +11,8 @@ npm install
 
 | Task | Command |
 |---|---|
-| Tests (Pest and Testbench) | `composer test` |
+| PHP tests (Pest and Testbench) | `composer test` |
+| JavaScript tests (Node 22 or newer) | `npm test` |
 | Code style (Pint, Laravel preset) | `composer lint` |
 | Build the JavaScript bundle | `npm run build` |
 | Rebuild on change | `npm run dev` |
@@ -19,7 +20,13 @@ npm install
 ## Continuous integration
 
 The `Tests` workflow runs on every pull request and on pushes to `main` and `develop`: Pint, the Pest suite on PHP 8.4
-and 8.5, and a check that the committed bundle in `resources/dist` matches a fresh `npm run build`. The test tooling
+and 8.5, the JavaScript tests, and a check that the committed bundle in `resources/dist` matches a fresh
+`npm run build`.
+
+The JavaScript tests render one chart of every bundled type with ECharts' server-side SVG renderer, check that the
+list of charts in `docs/charts.md` matches what is bundled, and test the formatters. The Pest suite also checks that
+every PHP example in `docs/examples.md` is valid. So adding a chart type means adding it to the bundle, to
+`docs/charts.md`, to `docs/examples.md` and to `tests/js/charts.test.mjs`, and the checks fail until all four agree. The test tooling
 (Pest 5, Testbench 11) needs PHP 8.4 or newer and runs against Filament 5; the package itself still supports PHP 8.2+
 and Filament 4.
 

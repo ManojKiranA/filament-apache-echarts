@@ -4,10 +4,14 @@
     "type": "module",
     "scripts": {
         "build": "node bin/build.mjs",
-        "dev": "node bin/build.mjs --watch"
+        "dev": "node bin/build.mjs --watch",
+        "test": "node --test \"tests/js/*.test.mjs\""
     },
     "devDependencies": {
         "echarts": "^6.1.0",
         "esbuild": "^0.28.2"
+    },
+    "engines": {
+        "node": ">=22"
     }
 }
