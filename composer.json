@@ -9,15 +9,23 @@
         "filament/filament": "^4.0 || ^5.0"
     },
     "require-dev": {
-        "laravel/pint": "^1.18"
+        "laravel/pint": "^1.18",
+        "orchestra/testbench": "^11.3",
+        "pestphp/pest": "^5.4"
     },
     "autoload": {
         "psr-4": {
             "ManojKiran\\FilamentApacheEcharts\\": "src/"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "ManojKiran\\FilamentApacheEcharts\\Tests\\": "tests/"
+        }
+    },
     "scripts": {
-        "lint": "pint --test"
+        "lint": "pint --test",
+        "test": "pest"
     },
     "extra": {
         "laravel": {
@@ -27,7 +35,10 @@
         }
     },
     "config": {
-        "sort-packages": true
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
     },
     "minimum-stability": "stable",
     "prefer-stable": true

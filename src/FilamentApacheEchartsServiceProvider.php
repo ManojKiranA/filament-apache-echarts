@@ -15,16 +15,16 @@ class FilamentApacheEchartsServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        $this->loadViewsFrom(__DIR__ . '/../resources/views', 'filament-apache-echarts');
+        $this->loadViewsFrom(__DIR__.'/../resources/views', 'filament-apache-echarts');
 
-        Blade::anonymousComponentPath(__DIR__ . '/../resources/views/components', 'filament-apache-echarts');
+        Blade::anonymousComponentPath(__DIR__.'/../resources/views/components', 'filament-apache-echarts');
 
         FilamentAsset::register([
-            AlpineComponent::make(self::ASSET, __DIR__ . '/../resources/dist/components/echarts-chart.js'),
+            AlpineComponent::make(self::ASSET, __DIR__.'/../resources/dist/components/echarts-chart.js'),
         ], self::PACKAGE);
 
         $this->publishes([
-            __DIR__ . '/../resources/views' => resource_path('views/vendor/filament-apache-echarts'),
+            __DIR__.'/../resources/views' => resource_path('views/vendor/filament-apache-echarts'),
         ], 'filament-apache-echarts-views');
     }
 }

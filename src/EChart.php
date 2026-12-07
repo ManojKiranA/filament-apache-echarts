@@ -25,7 +25,7 @@ class EChart implements Htmlable
 
     public static function make(?string $id = null): static
     {
-        return new static($id ?? 'echart-' . Str::lower(Str::random(8)));
+        return new static($id ?? 'echart-'.Str::lower(Str::random(8)));
     }
 
     /**
