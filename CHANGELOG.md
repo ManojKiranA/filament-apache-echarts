@@ -11,6 +11,12 @@ All notable changes to this project are documented here. The format follows
   dashboard widget and the `UpdatesEcharts` concern for live updates from Livewire. Run `php artisan filament:assets`
   after installing.
 
+- Documentation site for GitHub Pages in `docs/`, published by the `Docs` workflow. In the repository's Settings >
+  Pages, set the source to "GitHub Actions".
+- `THIRD-PARTY-NOTICES.md` with the Apache ECharts, ZRender and tslib notices and licence texts, which the bundled
+  JavaScript requires; the README credits them and states that the package is not affiliated with them.
+- Author, homepage and support links in `composer.json`.
+
 ### Changed
 - `EChartWidget` is headed by overriding `getHeading()` instead of setting a `$heading` property (Filament methods, not
   properties).
