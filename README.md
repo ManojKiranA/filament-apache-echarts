@@ -1,5 +1,6 @@
 # Filament Apache ECharts
 
+[![Tests](https://github.com/ManojKiranA/filament-apache-echarts/actions/workflows/tests.yml/badge.svg)](https://github.com/ManojKiranA/filament-apache-echarts/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue.svg)](https://manojkirana.github.io/filament-apache-echarts/)
 ![PHP 8.2+](https://img.shields.io/badge/php-8.2%2B-777bb4.svg)
