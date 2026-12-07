@@ -84,7 +84,7 @@ In the browser, `window.FilamentApacheEcharts.get('sales')` returns the ECharts 
 ## Notes
 
 - Options are serialised to JSON, so JavaScript formatter functions are not supported. Use ECharts string templates (`'{b}: {c}'`).
-- The bundled build includes line, bar, pie, scatter, radar, gauge, funnel, heatmap, treemap, sunburst, sankey, candlestick, boxplot and graph charts, with canvas and SVG renderers. Edit `resources/js/echarts-chart.js` to add more, then run `npm run build`.
+- The bundled build includes line, bar, pie, scatter, effectScatter, radar, gauge, funnel, heatmap, treemap, sunburst, sankey, candlestick, boxplot, graph, tree, chord, lines, parallel, pictorialBar and themeRiver charts, with canvas and SVG renderers. Not included: `map` (needs map data), `custom` (needs JavaScript functions) and ECharts-GL. Edit `resources/js/echarts-chart.js` to add more, then run `npm run build`.
 - Charts switch to the ECharts dark theme with Filament's dark mode.
 
 ## Development
