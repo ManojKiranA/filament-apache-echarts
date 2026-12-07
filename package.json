@@ -1,0 +1,13 @@
+{
+    "name": "filament-apache-echarts",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "node bin/build.mjs",
+        "dev": "node bin/build.mjs --watch"
+    },
+    "devDependencies": {
+        "echarts": "^6.1.0",
+        "esbuild": "^0.28.2"
+    }
+}

@@ -1,0 +1,34 @@
+{
+    "name": "manojkiran/filament-apache-echarts",
+    "description": "Apache ECharts charts, widgets and Livewire-driven live updates for Filament 4 and 5, built on Alpine.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["filament", "laravel", "echarts", "apache-echarts", "charts", "alpine", "livewire"],
+    "require": {
+        "php": "^8.2",
+        "filament/filament": "^4.0 || ^5.0"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.18"
+    },
+    "autoload": {
+        "psr-4": {
+            "ManojKiran\\FilamentApacheEcharts\\": "src/"
+        }
+    },
+    "scripts": {
+        "lint": "pint --test"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "ManojKiran\\FilamentApacheEcharts\\FilamentApacheEchartsServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
