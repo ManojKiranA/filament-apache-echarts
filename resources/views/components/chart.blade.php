@@ -3,6 +3,9 @@
     'option',
     'height' => '20rem',
     'renderer' => 'canvas',
+    'theme' => null,
+    'loading' => false,
+    'events' => [],
 ])
 
 @php
@@ -14,8 +17,9 @@
     wire:ignore
     x-load
     x-load-src="{{ FilamentAsset::getAlpineComponentSrc(FilamentApacheEchartsServiceProvider::ASSET, FilamentApacheEchartsServiceProvider::PACKAGE) }}"
-    x-data="echartsChart({ id: @js($id), option: @js($option), renderer: @js($renderer) })"
+    x-data="echartsChart({ id: @js($id), option: @js($option), renderer: @js($renderer), theme: @js($theme), loading: @js($loading), events: @js($events) })"
     x-on:filament-echarts-update.window="update($event.detail)"
+    x-on:filament-echarts-loading.window="setLoading($event.detail)"
     data-echart-id="{{ $id }}"
     {{ $attributes->class('w-full') }}
 >

@@ -10,6 +10,9 @@ it('describes a chart as an array', function () {
         'option' => $option,
         'height' => '24rem',
         'renderer' => 'canvas',
+        'theme' => null,
+        'loading' => false,
+        'events' => [],
     ]);
 });
 
@@ -33,4 +36,37 @@ it('renders the chart component', function () {
         ->toContain('echartsChart(')
         ->toContain('filament-echarts-update.window')
         ->toContain('height: 20rem');
+});
+
+it('forces a theme, and refuses an unknown one', function () {
+    expect(EChart::make('a')->theme('dark')->toArray()['theme'])->toBe('dark')
+        ->and(EChart::make('a')->theme('dark')->theme(null)->toArray()['theme'])->toBeNull();
+
+    EChart::make('a')->theme('blue');
+})->throws(InvalidArgumentException::class, 'must be');
+
+it('can start in the loading state', function () {
+    expect(EChart::make('a')->loading()->toArray()['loading'])->toBeTrue()
+        ->and(EChart::make('a')->loading()->loading(false)->toArray()['loading'])->toBeFalse();
+});
+
+it('maps chart events to Livewire methods', function () {
+    $chart = EChart::make('a')->on('click', 'openRecord')->on('legendselectchanged', 'legendChanged');
+
+    expect($chart->toArray()['events'])->toBe([
+        'click' => 'openRecord',
+        'legendselectchanged' => 'legendChanged',
+    ]);
+});
+
+it('refuses an empty event or method', function () {
+    EChart::make('a')->on('click', '');
+})->throws(InvalidArgumentException::class);
+
+it('passes theme, loading and events to the rendered component', function () {
+    $html = EChart::make('a')->theme('dark')->loading()->on('click', 'openRecord')->toHtml();
+
+    expect($html)
+        ->toContain("theme: 'dark'", 'loading: true', 'openRecord')
+        ->toContain('filament-echarts-loading.window');
 });

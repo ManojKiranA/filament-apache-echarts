@@ -48,6 +48,29 @@ it('dispatches the update event with the chart id and option', function () {
     ]);
 });
 
+it('dispatches the loading event', function () {
+    $host = new class
+    {
+        use UpdatesEcharts;
+
+        /** @var array<int, array{0: string, 1: array<string, mixed>}> */
+        public array $dispatched = [];
+
+        public function dispatch(string $event, mixed ...$params): void
+        {
+            $this->dispatched[] = [$event, $params];
+        }
+    };
+
+    $host->setEchartLoading('sales');
+    $host->setEchartLoading('sales', false);
+
+    expect($host->dispatched)->toBe([
+        ['filament-echarts-loading', ['id' => 'sales', 'loading' => true]],
+        ['filament-echarts-loading', ['id' => 'sales', 'loading' => false]],
+    ]);
+});
+
 it('refreshes the chart with its current option', function () {
     $widget = new class extends EChartWidget
     {

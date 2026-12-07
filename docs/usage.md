@@ -25,6 +25,11 @@ EChart::make('sales')->height('24rem')->option([
 | `option(array $option)` | The plain ECharts option array. |
 | `height(string $height)` | Any CSS height. Default `20rem`. |
 | `svg(bool $condition = true)` | Use the SVG renderer instead of canvas. |
+| `theme('light'\|'dark'\|null)` | Force a theme. Without it the chart follows Filament's dark mode. |
+| `loading(bool $condition = true)` | Show a loading spinner until the chart receives new data. |
+| `on(string $event, string $method)` | Call a Livewire method when an ECharts event happens. |
+
+One example option for every chart type is on the [examples page]({{ '/examples.html' | relative_url }}).
 
 Or use the Blade component:
 
@@ -66,6 +71,38 @@ $this->updateEchart('sales', $newOption, replace: true);   // replaces the optio
 ```
 
 It dispatches the browser event `filament-echarts-update` with the chart id, the option and the `replace` flag.
+
+### Loading state
+
+```php
+EChart::make('sales')->loading()->option($option);   // starts with a spinner
+
+$this->setEchartLoading('sales');                    // show it again, e.g. before a slow query
+$this->updateEchart('sales', $newOption);            // new data hides it
+$this->setEchartLoading('sales', false);             // or hide it yourself
+```
+
+## Chart events
+
+`on()` sends an ECharts event to a **public method of the Livewire component the chart is in**:
+
+```php
+EChart::make('sales')->on('click', 'openDay')->option($option);
+
+// in the Livewire component
+public function openDay(array $point): void
+{
+    // $point: componentType, seriesType, seriesIndex, seriesName, dataIndex, name, value
+}
+```
+
+Any [ECharts event name](https://echarts.apache.org/en/api.html#events) works (`click`, `dblclick`, `mouseover`,
+`legendselectchanged`, `datazoom`, ...). Only the fields above are sent; the rest of the ECharts event is not
+serialisable.
+
+The method runs on a request from the browser, so treat the payload as user input: check what the user may see or do
+before acting on it, and never trust `value` or `name` as an id. Outside a Livewire component the event is ignored. In
+an `EChartWidget`, override `getChart()` to add `->on(...)`.
 
 ## JavaScript
 
